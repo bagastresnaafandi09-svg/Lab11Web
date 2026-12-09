@@ -1,0 +1,29 @@
+TAMBAHKAN DUA METHOD INI DI DALAM class Database, SEBELUM kurung kurawal penutup class.
+Jangan mengganti seluruh Database.php Praktikum 10.
+
+public function findUserByEmail($email)
+{
+    $stmt = $this->conn->prepare(
+        "SELECT id, nama, email, password_hash, role
+         FROM users WHERE email = ? LIMIT 1"
+    );
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_assoc() ?: null;
+}
+
+public function registerUser($nama, $email, $passwordHash)
+{
+    $role = "user";
+    $stmt = $this->conn->prepare(
+        "INSERT INTO users (nama, email, password_hash, role)
+         VALUES (?, ?, ?, ?)"
+    );
+    $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
+    return $stmt->execute();
+}
+
+CATATAN:
+- Kode di atas mengikuti koneksi MySQLi pada project Praktikum 10 dengan properti $this->conn.
+- get_result() memerlukan mysqlnd, yang umumnya tersedia pada XAMPP.
